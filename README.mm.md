@@ -1,0 +1,99 @@
+# HCM VPN Management
+
+**Manage smarter. Connect better.**
+
+ကိုယ်ပိုင် VPS ပေါ်တွင် Telegram VPN Shop နှင့် 3X-UI Panel များ စီမံနိုင်ရန် တည်ဆောက်နေသော စနစ်။
+
+[English](README.md) · [Releases](https://github.com/hcmtech-ci/telegram_bot/releases) · [Issues](https://github.com/hcmtech-ci/telegram_bot/issues)
+
+> 2026-12-11 Development Draft ဖြစ်သည်။ Codex Report အရ ဖော်ပြထားပြီး Source Code ကို သီးခြား Audit မလုပ်ရသေးပါ။ Production Release မထုတ်ရသေးပါ။
+
+## လက်ရှိတိုးတက်မှု
+
+| Phase | Report အရ ပြီးထားသောအလုပ် |
+|---|---|
+| A | Go Architecture နှင့် Python Data Compatibility |
+| B | SQLite၊ Password Authentication၊ Optional 2FA၊ Recovery Codes၊ Permissions၊ Session Revocation၊ Encrypted Restore Recovery |
+| C | MMK Wallet Ledger၊ KBZPay Approval၊ Checkout၊ Renewal၊ Duplicate Protection နှင့် Transaction Recovery |
+| D | Panel Management၊ Encrypted Credentials၊ Inbound/Client Overview၊ Monitoring၊ Manual Key Issuance နှင့် Mock API Tests |
+| E | ဆက်လက်လုပ်ဆောင်နေသည် — Telegram Bot၊ Wallet၊ Plans၊ Payment၊ Support၊ Free Key/Redeem၊ Broadcast၊ Maintenance၊ Reminder |
+
+Focused Go Tests၊ go vet၊ gofmt နှင့် git diff --check အောင်မြင်ထားသည်။ Full Go Tests မှာ Windows Restore Hard-link Permission နှင့် Interruption Test ပြဿနာများကြောင့် မအောင်မြင်သေးပါ။ Python Tests မစမ်းသပ်ရသေးပါ။ E5 Message Templates၊ Callback/Replay နှင့် Admin Interaction Tests ကျန်ရှိပြီး Phase E Checkpoint မရှိသေးပါ။
+
+## နည်းပညာနှင့် Architecture
+
+Go Backend/Bot၊ SQLite WAL၊ 3X-UI API အသုံးပြုသည်။ TypeScript/HTML/CSS Frontend၊ Bash Installer၊ Nginx နှင့် systemd တို့ကို နောက်ဆုံး Release အတွက် ရည်ရွယ်ထားသည်။
+
+```mermaid
+flowchart TD
+ T[Telegram Bot] --> G[Go Backend]
+ A[Admin Web] --> G
+ M[Mini App - planned] --> G
+ G --> S[(Shop DB)]
+ G --> D[(Admin DB)]
+ G --> X[3X-UI API]
+ S --> B[Encrypted Backup]
+ D --> B
+```
+
+## နောက်ထပ်ထည့်မည့် Features
+
+- Trading Style Graphs၊ Modal Popup၊ Side Drawer၊ Profile Photo၊ Light/Dark/System Theme နှင့် Mini App။
+- Singapore/United States Server Groups၊ Fill First၊ Panel 85 Clients၊ Inbound 8 Clients Default၊ Drain Mode နှင့် Capacity Warning။ Pending Reservation နှင့် Expired Retained Keys များပါ ထည့်တွက်မည်။ အခြားနိုင်ငံသို့ အလိုအလျောက် မပြောင်းရ။
+- Auto Purchase၊ Opt-in Auto Renewal၊ Group Pricing၊ Discount၊ VIP၊ Global Search၊ Bulk Actions၊ CSV Export၊ Notes/Tags၊ Revenue Report။
+- Auto Sync၊ Server Transfer၊ Health Monitoring၊ Emergency Stop၊ Failed Operations Recovery နှင့် Notification Center။
+- Shop-managed Date-expired Key ကို Default 10 ရက် ထိန်းထားပြီး အတည်ပြုဖျက်သိမ်းမှ Capacity ပြန်လွတ်မည်။ Wallet/History မဖျက်ရ။ Renewal မပြီးသေးသော Key မဖျက်ရ။ GB ကုန်ခြင်းတစ်ခုတည်းကြောင့် မဖျက်ရ။
+
+## Backup / Restore
+
+Encrypted Backup နှင့် Journaled Recovery ကို Development တွင် စမ်းသပ်ထားသည်။ နောက်ဆုံး Schedule သည် 15 မိနစ်တိုင်းနှင့် နေ့စဉ် 06:30 Asia/Yangon၊ Quick 3 ခု၊ Daily 7 ခု၊ Owner Telegram DM ဖြစ်ရန် ရည်ရွယ်သည်။ Remote 3X-UI DB ကို သီးခြား Backup ယူရမည်။
+
+```mermaid
+flowchart TD
+ A[Encrypted Backup] --> B[Verify Archive]
+ B --> C[Maintenance Lock and Marker]
+ C --> D[Stage Shop and Admin DB]
+ D --> E[Verify Both]
+ E --> F{Consistent?}
+ F -->|Yes| G[Safe Startup]
+ F -->|No| H[Operator Recovery]
+```
+
+## Installer နှင့် CLI
+
+Target VPS: Ubuntu/Debian၊ 2 vCPU၊ RAM 4 GB၊ Storage 100 GB။ OS/Architecture အတိအကျ စမ်းသပ်ရန်ကျန်သည်။ Signed Package၊ Fresh/Restore Install၊ DNS/HTTPS၊ systemd၊ Nginx နှင့် Interactive Setup ထည့်မည်။ Install Command အစစ် မထုတ်ရသေးပါ။
+
+| Planned Command | အသုံးပြုပုံ |
+|---|---|
+| `hcm` | Management Menu |
+| `hcm start`, `hcm stop`, `hcm restart` | Service Control |
+| `hcm status`, `hcm logs` | Diagnostics |
+| `hcm version`, `hcm update` | Version/Update |
+| `hcm backup`, `hcm restore` | Recovery |
+| `hcm domain` | Domain/HTTPS |
+| `hcm uninstall` | Software ဖယ်ရှားရန် |
+
+Uninstall တွင် Data သိမ်းထားခြင်းကို Default ထားမည်။ Backup ယူပြီး ဖယ်ရှားခြင်း၊ အတည်ပြုပြီး Local Data ဖျက်ခြင်း ရွေးနိုင်မည်။ Remote VPN Clients မဖျက်ရ။ နှုတ်ဆက်စာနှင့် Reinstall Link ပြမည်။
+
+## Release နှင့် Security
+
+Public Repository တွင် Installer၊ Documentation နှင့် Signed Compiled Packages သာ ဖြန့်ဝေရန် ရည်ရွယ်သည်။ Source Code ကို Private ထားရန် စီစဉ်ထားပြီး လက်ရှိ Visibility ကို အတည်မပြုထားပါ။ Stable/Beta၊ Version History၊ Changelog၊ SHA-256၊ Digital Signature၊ Owner-approved Web/CLI Update၊ Backup နှင့် Rollback ထည့်မည်။ Token၊ Password၊ VPN Key၊ Encryption Key နှင့် Customer Data များကို Public မတင်ရ။ License ကို Owner အတည်ပြုရန်ကျန်သည်။
+
+## Customization နှင့် Screenshots
+
+Shop Name/Logo၊ Burmese Templates၊ KBZPay Account/QR၊ Plans၊ GB၊ Days၊ Price၊ Device Limit၊ Server Groups၊ Capacity၊ Cleanup၊ Notifications၊ Permissions၊ Profile Photo နှင့် Theme များ ပြင်နိုင်ရန် ရည်ရွယ်သည်။ Dashboard၊ Modal၊ Mini App၊ Bot၊ Update နှင့် CLI တို့၏ Screenshot/GIF အစစ်များကို UI စမ်းသပ်ပြီးမှ ထည့်မည်။
+
+## Roadmap
+
+- [x] Phase A–D — Implementation Checkpoints ရှိကြောင်း Report ပြုထားသည်။
+- [ ] Phase E — Telegram Bot နှင့် E5 အပြီးသတ်။
+- [ ] Phase E+ — Auto Allocation၊ Cleanup၊ Automation၊ Sync၊ Transfer။
+- [ ] Phase F — Admin Web နှင့် Mini App။
+- [ ] Phase G — Backup/Restore၊ Signed Update၊ Installer၊ CLI။
+- [ ] Phase H — Linux Restore၊ Race Detection၊ Power-loss Durability၊ Performance၊ Live Telegram/3X-UI၊ Fresh Install၊ Update/Rollback၊ Domain Change၊ Uninstall/Reinstall နှင့် Final Documentation။
+
+Mandatory Tests အောင်မြင်ပြီး Owner အတည်ပြုမှ Production Release ထုတ်မည်။
+
+---
+
+**Developed by HCM Tech**
