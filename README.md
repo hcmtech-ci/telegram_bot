@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/hcmtech-ci/telegram_bot/main/logo.png" alt="HCM Team Development" width="720"></p>
+
 <div align="center">
 
 # HCM VPN Management
