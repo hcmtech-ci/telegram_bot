@@ -24,9 +24,9 @@
 | B | SQLite၊ Password Authentication၊ Optional 2FA၊ Recovery Codes၊ Permissions၊ Session Revocation၊ Encrypted Restore Recovery |
 | C | MMK Wallet Ledger၊ KBZPay Approval၊ Checkout၊ Renewal၊ Duplicate Protection နှင့် Transaction Recovery |
 | D | Panel Management၊ Encrypted Credentials၊ Inbound/Client Overview၊ Monitoring၊ Manual Key Issuance နှင့် Mock API Tests |
-| E | ဆက်လက်လုပ်ဆောင်နေသည် — Telegram Bot၊ Wallet၊ Plans၊ Payment၊ Support၊ Free Key/Redeem၊ Broadcast၊ Maintenance၊ Reminder |
+| E | Telegram Bot နှင့် Message Catalog Implementation Checkpoint ပြီးစီး |
 
-Focused Go Tests၊ go vet၊ gofmt နှင့် git diff --check အောင်မြင်ထားသည်။ Full Go Tests မှာ Windows Restore Hard-link Permission နှင့် Interruption Test ပြဿနာများကြောင့် မအောင်မြင်သေးပါ။ Python Tests မစမ်းသပ်ရသေးပါ။ E5 Message Templates၊ Callback/Replay နှင့် Admin Interaction Tests ကျန်ရှိပြီး Phase E Checkpoint မရှိသေးပါ။
+Phase E Local Checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a`။ Focused Go Tests၊ vet၊ format နှင့် diff checks အောင်မြင်သည်။ Windows Restore Tests ကြောင့် Full Go Tests မအောင်မြင်သေးပါ။ Python Tests မလုပ်ရသေးပါ။ Production Validation ကျန်ရှိသည်။
 
 ## နည်းပညာနှင့် Architecture
 
@@ -124,7 +124,7 @@ Live integration၊ Linux restore၊ RAM/CPU၊ startup time နှင့် API
 ## Roadmap
 
 - [x] Phase A–D — Implementation Checkpoints ပြီးထားသည်။
-- [ ] Phase E — Telegram Bot နှင့် E5 အပြီးသတ်။
+- [x] Phase E — Telegram Implementation Checkpoint ပြီးစီး။
 - [ ] Phase E+ — Auto Allocation၊ Cleanup၊ Automation၊ Sync၊ Transfer။
 - [ ] Phase F — Admin Web နှင့် Mini App။
 - [ ] Phase G — Backup/Restore၊ Signed Update၊ Installer၊ CLI။
