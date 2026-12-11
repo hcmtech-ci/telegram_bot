@@ -1,0 +1,9 @@
+{
+  "name": "HCM VPN Management",
+  "short_name": "HCM",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080c14",
+  "theme_color": "#080c14"
+}
