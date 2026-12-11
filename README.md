@@ -14,6 +14,19 @@ Self-hosted Telegram VPN shop and 3X-UI management platform.
 
 </div>
 
+<!-- project-status:start -->
+### Current project status
+
+Completed checkpoints: A, B, C, D, E
+
+Current step: E+01 — Server Groups
+
+Checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a` (local)
+
+Production validation: pending · 2026-12-11
+
+<!-- project-status:end -->
+
 > Development preview — 2026-12-11. No production release or verified installation command yet. Implementation is under active development; independent validation is pending.
 
 ## Current implementation
