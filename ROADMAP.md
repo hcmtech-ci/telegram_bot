@@ -1,7 +1,16 @@
 # Roadmap
 
-A–D: implementation checkpoints; validation pending.
+<!-- project-status:start -->
+### Current project status
 
-E: Telegram implementation checkpoint completed locally; production validation pending.
+Completed checkpoints: A, B, C, D, E
 
-Next — E+: allocation and automation. F: Admin Web and Mini App. G: installer, recovery and signed updates. H: production validation.
+Current step: E+01 — Server Groups
+
+Checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a` (local)
+
+Production validation: pending · 2026-12-11
+
+<!-- project-status:end -->
+
+A–H implementation details and release gates: [English README](README.md) · [မြန်မာ README](README.mm.md).
