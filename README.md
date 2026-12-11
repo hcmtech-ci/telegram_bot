@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/hcmtech-ci/telegram_bot/main/logo.png" alt="HCM Team Development" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/hcmtech-ci/telegram_bot/main/logo.png" alt="HCM Team Development" width="240"></p>
 
 <div align="center">
 
@@ -8,9 +8,9 @@
 
 Self-hosted Telegram VPN shop and 3X-UI management platform.
 
-![Status](https://img.shields.io/badge/status-in%20development-orange) ![Backend](https://img.shields.io/badge/backend-Go-00ADD8) ![Database](https://img.shields.io/badge/database-SQLite-003B57)
+![Status](https://img.shields.io/badge/status-development-orange?style=flat-square) ![Go](https://img.shields.io/badge/backend-Go-00ADD8?style=flat-square) ![SQLite](https://img.shields.io/badge/database-SQLite-003B57?style=flat-square) ![Linux](https://img.shields.io/badge/target-Linux-475569?style=flat-square)
 
-[မြန်မာဘာသာ](README.mm.md) · [Releases](https://github.com/hcmtech-ci/telegram_bot/releases) · [Issues](https://github.com/hcmtech-ci/telegram_bot/issues)
+[Website](https://hcmtech-ci.github.io/telegram_bot/) · [မြန်မာဘာသာ](README.mm.md) · [Releases](https://github.com/hcmtech-ci/telegram_bot/releases) · [Support](https://github.com/hcmtech-ci/telegram_bot/issues)
 
 </div>
 
@@ -47,6 +47,9 @@ Go backend and bot; SQLite WAL; planned embedded TypeScript/HTML/CSS frontend, B
 
 ## Planned release features
 
+<details>
+<summary>View details</summary>
+
 - Trading-style dashboard, live graphs, modal forms, drawers, responsive Mini App, profile photos and light/dark/system themes.
 - Customer profiles, global search, bulk actions, tags, CSV export, revenue reporting and notification center.
 - Singapore and United States server groups, configurable priorities, fill-first overflow, drain mode, capacity warnings and inbound allocation control.
@@ -66,7 +69,12 @@ flowchart TD
  E -->|Confirmed failure| H[Release and refund]
 ```
 
+</details>
+
 ## Backup and restore
+
+<details>
+<summary>View details</summary>
 
 Encrypted archive compatibility and journaled recovery have been exercised in development. Final scheduling target: every 15 minutes and daily at 06:30 Asia/Yangon; retain 3 quick and 7 daily backups, Owner-only Telegram delivery. Include application assets; remote 3X-UI databases require separate backups. Keep encryption keys securely outside the VPS.
 
@@ -81,9 +89,17 @@ flowchart TD
  F -->|No| H[Operator recovery - startup blocked]
 ```
 
+</details>
+
 ## Installation and HCM CLI
 
-Target: Ubuntu/Debian, 2 vCPU, 4 GB RAM, 100 GB storage. Exact OS versions and AMD64/ARM64 support require validation.
+| Resource | Minimum target | Recommended target |
+|---|---:|---:|
+| CPU | 1 vCPU | 2 vCPU |
+| RAM | 1 GB | 2 GB |
+| SSD | 10 GB | 20 GB |
+
+Ubuntu/Debian and AMD64/ARM64 are target platforms. These are provisional sizing estimates, not validated requirements. Attachments and backup retention may require additional storage.
 
 Planned one-click installer: signed prebuilt packages, dependency and compatibility checks, systemd, Nginx/HTTPS, DNS checks, safe firewall configuration, interactive bot token, Owner credentials, Telegram ID and domain. Fresh and encrypted restore modes. No verified install command yet.
 
@@ -101,6 +117,9 @@ Uninstall defaults to keeping data, with backup or explicitly confirmed local de
 
 ## Releases and security
 
+<details>
+<summary>View details</summary>
+
 This public repository is intended for documentation, installer and signed compiled releases only. Development source is intended to remain private; its visibility is not asserted here. Stable is the default; beta and specific versions are explicit choices. Owner-approved web/CLI updates, update notifications, version history, changelog, SHA-256 checksums, signatures and guarded rollback are planned.
 
 ```mermaid
@@ -117,11 +136,22 @@ flowchart TD
 
 Customer data should stay on the operator VPS apart from configured integrations. Never publish tokens, passwords, VPN links, encryption keys or customer data. Private security reporting and third-party license notices are planned; distribution terms await Owner approval.
 
+</details>
+
 ## Customization and documentation
 
 Planned editable settings: shop name/logo, Burmese templates, KBZPay account/QR, plans, quotas, validity, device limits, server groups, capacity, cleanup, notifications, permissions, profile photos and themes.
 
 Real screenshots and GIF demos of dashboard, clients, modals, profiles, Mini App, Telegram bot, update and CLI will be added after validation with synthetic data. Installation, configuration, troubleshooting, security policy and changelog documentation will accompany the release.
+
+## Compatibility and performance
+
+| 3X-UI version | Authentication | Validation |
+|---|---|---|
+| v2.8.11 | Session cookie | Mock only |
+| v3.12.0 | Bearer token | Mock only |
+
+Live integration, Linux recovery, CPU/RAM usage, startup time and API latency remain release gates. No production performance claim is made.
 
 ## Roadmap and release gates
 
@@ -136,4 +166,4 @@ No production readiness claim until mandatory tests and Owner approval.
 
 ---
 
-<div align="center">Developed by <b>HCM Tech</b></div>
+<div align="center"><b>HCM TEAM</b><br>Software · Automation · Networking</div>
