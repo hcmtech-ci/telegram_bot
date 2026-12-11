@@ -6,11 +6,11 @@
 
 [English](README.md) · [Releases](https://github.com/hcmtech-ci/telegram_bot/releases) · [Issues](https://github.com/hcmtech-ci/telegram_bot/issues)
 
-> 2026-12-11 Development Draft ဖြစ်သည်။ Codex Report အရ ဖော်ပြထားပြီး Source Code ကို သီးခြား Audit မလုပ်ရသေးပါ။ Production Release မထုတ်ရသေးပါ။
+> 2026-12-11 Development Draft ဖြစ်သည်။ လက်ရှိ Development အခြေအနေကို ဖော်ပြထားပြီး သီးခြား Security Audit မလုပ်ရသေးပါ။ Production Release မထုတ်ရသေးပါ။
 
 ## လက်ရှိတိုးတက်မှု
 
-| Phase | Report အရ ပြီးထားသောအလုပ် |
+| Phase | Development တိုးတက်မှု |
 |---|---|
 | A | Go Architecture နှင့် Python Data Compatibility |
 | B | SQLite၊ Password Authentication၊ Optional 2FA၊ Recovery Codes၊ Permissions၊ Session Revocation၊ Encrypted Restore Recovery |
@@ -85,7 +85,7 @@ Shop Name/Logo၊ Burmese Templates၊ KBZPay Account/QR၊ Plans၊ GB၊ Days�
 
 ## Roadmap
 
-- [x] Phase A–D — Implementation Checkpoints ရှိကြောင်း Report ပြုထားသည်။
+- [x] Phase A–D — Implementation Checkpoints ပြီးထားသည်။
 - [ ] Phase E — Telegram Bot နှင့် E5 အပြီးသတ်။
 - [ ] Phase E+ — Auto Allocation၊ Cleanup၊ Automation၊ Sync၊ Transfer။
 - [ ] Phase F — Admin Web နှင့် Mini App။
