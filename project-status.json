@@ -1,0 +1,15 @@
+{
+  "completed": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "current": "E+",
+  "step": "E+01",
+  "title": "Server Groups",
+  "checkpoint": "e18c54016d4caaa8a55f16cc6722b5945fd7754a",
+  "productionValidation": "pending",
+  "updated": "2026-12-11"
+}
