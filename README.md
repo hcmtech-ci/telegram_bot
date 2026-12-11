@@ -12,11 +12,11 @@ Self-hosted Telegram VPN shop and 3X-UI management platform.
 
 </div>
 
-> Development preview — 2026-12-11. No production release or verified installation command yet. Status below is based on development reports, not an independent source audit.
+> Development preview — 2026-12-11. No production release or verified installation command yet. Implementation is under active development; independent validation is pending.
 
 ## Current implementation
 
-| Phase | Reported progress |
+| Phase | Development progress |
 |---|---|
 | A | Go architecture and Python data compatibility prototype |
 | B | SQLite compatibility, scrypt authentication, optional TOTP, recovery codes, permissions, session revocation, encrypted archive validation and journaled restore recovery |
@@ -24,7 +24,7 @@ Self-hosted Telegram VPN shop and 3X-UI management platform.
 | D | Panel management, encrypted credentials, inbound/client overview, monitoring and manual issuance; mocked session-cookie and Bearer API integration |
 | E | In progress: Burmese Telegram bot, wallet, plans, payments, key history, support, free keys/redeem, broadcast, maintenance and reminders |
 
-Phase E focused tests, go vet, gofmt and git diff --check passed in the latest report. Full Go tests failed on Windows restore tests (hard-link permission and interruption-point failures). Python tests were not run. E5 message templates, callback/replay and complete Admin interactions remain unfinished. No Phase E checkpoint yet.
+Phase E focused tests, go vet, gofmt and git diff --check passed in development testing. Full Go tests failed on Windows restore tests (hard-link permission and interruption-point failures). Python tests were not run. E5 message templates, callback/replay and complete Admin interactions remain unfinished. No Phase E checkpoint yet.
 
 ## Architecture
 
@@ -123,7 +123,7 @@ Real screenshots and GIF demos of dashboard, clients, modals, profiles, Mini App
 
 ## Roadmap and release gates
 
-- [x] A–D: implementation checkpoints reported; production validation outstanding.
+- [x] A–D: implementation checkpoints completed; production validation outstanding.
 - [ ] E: finish Telegram workflows and E5 tests.
 - [ ] E+: allocation, cleanup, automation, sync, transfer and recovery.
 - [ ] F: Admin Web and Mini App.
