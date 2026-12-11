@@ -24,9 +24,9 @@ Self-hosted Telegram VPN shop and 3X-UI management platform.
 | B | SQLite compatibility, scrypt authentication, optional TOTP, recovery codes, permissions, session revocation, encrypted archive validation and journaled restore recovery |
 | C | Integer MMK wallet ledger, KBZPay approval, idempotent checkout and renewal, durable reservations and reconciliation |
 | D | Panel management, encrypted credentials, inbound/client overview, monitoring and manual issuance; mocked session-cookie and Bearer API integration |
-| E | In progress: Burmese Telegram bot, wallet, plans, payments, key history, support, free keys/redeem, broadcast, maintenance and reminders |
+| E | Implementation checkpoint completed: Telegram workflows and editable message catalog |
 
-Phase E focused tests, go vet, gofmt and git diff --check passed in development testing. Full Go tests failed on Windows restore tests (hard-link permission and interruption-point failures). Python tests were not run. E5 message templates, callback/replay and complete Admin interactions remain unfinished. No Phase E checkpoint yet.
+Phase E checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a` (local). Focused Go tests, vet, formatting and diff checks passed. Full Go tests remain blocked by Windows restore failures; Python tests were not run. Production validation remains pending.
 
 ## Architecture
 
@@ -155,8 +155,8 @@ Live integration, Linux recovery, CPU/RAM usage, startup time and API latency re
 
 ## Roadmap and release gates
 
-- [x] A–D: implementation checkpoints completed; production validation outstanding.
-- [ ] E: finish Telegram workflows and E5 tests.
+- [x] A–E: implementation checkpoints completed; production validation outstanding.
+- [x] E: Telegram implementation checkpoint completed.
 - [ ] E+: allocation, cleanup, automation, sync, transfer and recovery.
 - [ ] F: Admin Web and Mini App.
 - [ ] G: backup/restore, signed releases, updater, installer and CLI.
