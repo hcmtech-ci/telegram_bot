@@ -2,6 +2,6 @@
 
 A–D: implementation checkpoints; validation pending.
 
-E: Telegram workflows in development.
+E: Telegram implementation checkpoint completed locally; production validation pending.
 
-E+: allocation and automation. F: Admin Web and Mini App. G: installer, recovery and signed updates. H: production validation.
+Next — E+: allocation and automation. F: Admin Web and Mini App. G: installer, recovery and signed updates. H: production validation.
