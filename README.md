@@ -39,13 +39,32 @@ Go backend · SQLite · Admin Web · Telegram Bot · Customer Mini App
 
 | Topic | Description |
 |---|---|
-| [Features](docs/FEATURES.md) | VPN management, customer workflows, customization and optional modules |
-| [Architecture](docs/ARCHITECTURE.md) | Backend, databases and panel integration |
-| [Installation & CLI](docs/INSTALLATION.md) | Planned native and Docker installation, AMD64/ARM64 and management commands |
-| [Backup & Restore](docs/BACKUP.md) | Encrypted archives, retention and recovery |
-| [Security & Releases](docs/SECURITY.md) | Security, signed updates and rollback |
-| [Compatibility & Performance](docs/COMPATIBILITY.md) | Supported-version validation and performance targets |
-| [Development Roadmap](docs/ROADMAP.md) | Completed checkpoints, planned phases and release gates |
+| [Features](docs/features/README.md) | VPN management, customer workflows, customization and optional modules |
+| [Architecture](docs/architecture/README.md) | Backend, databases and panel integration |
+| [Installation & CLI](docs/installation/README.md) | Planned native and Docker installation, AMD64/ARM64 and management commands |
+| [Backup & Restore](docs/backup/README.md) | Encrypted archives, retention and recovery |
+| [Security & Releases](docs/security/README.md) | Security, signed updates and rollback |
+| [Compatibility & Performance](docs/compatibility/README.md) | Supported-version validation and performance targets |
+| [Development Roadmap](docs/development/ROADMAP.md) | Completed checkpoints, planned phases and release gates |
+
+| [FAQ](docs/support/FAQ.md) | Common questions |
+| [Privacy](docs/security/PRIVACY.md) | Data handling and privacy |
+| [Changelog](docs/development/CHANGELOG.md) | Public release history |
+
+<details>
+<summary>System architecture</summary>
+
+```mermaid
+flowchart TD
+ T[Telegram Bot] --> G[Go Backend]
+ A[Admin Web] --> G
+ M[Mini App - planned] --> G
+ G --> S[(SQLite)]
+ G --> X[3X-UI Panels]
+ S --> B[Encrypted Backup]
+```
+
+</details>
 
 ## Installation status
 
