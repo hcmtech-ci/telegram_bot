@@ -1,5 +1,17 @@
 # HCM VPN Management — Features
 
+<!-- hcm-navigation:start -->
+<div align="center">
+
+[Overview](../../README.md) · **Features** · [Architecture](../../docs/architecture/README.md) · [Installation](../../docs/installation/README.md)
+
+[Security](../../SECURITY.md) · [Backup](../../docs/backup/README.md) · [Compatibility](../../docs/compatibility/README.md) · [Roadmap](../../docs/development/ROADMAP.md)
+
+</div>
+<!-- hcm-navigation:end -->
+
+---
+
 [Back to README](../../README.md)
 
 ## Planned release features
