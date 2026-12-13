@@ -16,6 +16,18 @@ Self-hosted Telegram VPN shop and 3X-UI management platform.
 
 </div>
 
+<!-- hcm-navigation:start -->
+<div align="center">
+
+**Overview** · [Features](docs/features/README.md) · [Architecture](docs/architecture/README.md) · [Installation](docs/installation/README.md)
+
+[Security](SECURITY.md) · [Backup](docs/backup/README.md) · [Compatibility](docs/compatibility/README.md) · [Roadmap](docs/development/ROADMAP.md)
+
+</div>
+<!-- hcm-navigation:end -->
+
+---
+
 <!-- project-status:start -->
 ### Current project status
 
