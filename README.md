@@ -17,17 +17,17 @@ Self-hosted Telegram VPN shop and 3X-UI management platform.
 <!-- project-status:start -->
 ### Current project status
 
-Completed checkpoints: A, B, C, D, E
+Completed checkpoints: A–E, E+01–E+07
 
-Current step: E+01 — Server Groups
+Current step: E+08 — Safe Automatic Panel Synchronization (in progress)
 
-Checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a` (local)
+Latest completed checkpoint: E+07 — Automatic Renewal & Customer Financial Protection (local; schema v20)
 
-Production validation: pending · 2026-12-11
+Production validation: pending · 2026-12-13
 
 <!-- project-status:end -->
 
-> Development preview — 2026-12-11. No production release or verified installation command yet. Implementation is under active development; independent validation is pending.
+> Development preview — 2026-12-13. No production release or verified installation command yet. Implementation is under active development; independent validation is pending.
 
 ## Current implementation
 
@@ -39,7 +39,7 @@ Production validation: pending · 2026-12-11
 | D | Panel management, encrypted credentials, inbound/client overview, monitoring and manual issuance; mocked session-cookie and Bearer API integration |
 | E | Implementation checkpoint completed: Telegram workflows and editable message catalog |
 
-Phase E checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a` (local). Focused Go tests, vet, formatting and diff checks passed. Full Go tests remain blocked by Windows restore failures; Python tests were not run. Production validation remains pending.
+Latest local development checkpoint: E+07. Reported Linux verification includes focused regressions (three runs), full Go suite, encrypted historical/current archive restore and recovery, vet, formatting and diff checks. Independent source/security audit, race detection, power-loss durability, performance and live Telegram/3X-UI interoperability remain pending. Development source has not been published here.
 
 ## Architecture
 
@@ -67,9 +67,9 @@ Go backend and bot; SQLite WAL; planned embedded TypeScript/HTML/CSS frontend, B
 - Customer profiles, global search, bulk actions, tags, CSV export, revenue reporting and notification center.
 - Singapore and United States server groups, configurable priorities, fill-first overflow, drain mode, capacity warnings and inbound allocation control.
 - Default 85 clients per panel and 8 per inbound; count actual clients, retained expired keys and pending reservations. No silent cross-country fallback. External panel changes require reconciliation and coordinated writers for strict limits.
-- Group-specific plans and pricing, automatic wallet purchase, opt-in auto renewal, discount codes, VIP pricing, duplicate-proof warnings, scheduled broadcasts.
+- Group-specific plans and pricing, customer-initiated wallet checkout with automatic provisioning, opt-in per-key auto renewal, discount codes, VIP pricing, duplicate-proof warnings and scheduled broadcasts. Recurring automatic purchases of new keys are excluded.
 - Server synchronization, safe transfers, health monitoring, emergency stop and failed-operation recovery.
-- Shop-managed date-expired keys retained for 10 days by default; verified deletion releases capacity, preserves history and excludes unresolved renewals. Quota exhaustion alone does not trigger deletion.
+- Expired-key detection, configurable retention tracking (10 days by default), expiry reminders and manual review with audit history. Automatic key deletion is excluded; missing or ambiguous remote evidence must not release capacity.
 
 ```mermaid
 flowchart TD
@@ -112,7 +112,7 @@ flowchart TD
 | RAM | 1 GB | 2 GB |
 | SSD | 10 GB | 20 GB |
 
-Ubuntu/Debian and AMD64/ARM64 are target platforms. These are provisional sizing estimates, not validated requirements. Attachments and backup retention may require additional storage.
+Native Linux installation (Ubuntu/Debian target) and Docker Compose installation are planned, with AMD64/ARM64 support, persistent storage, health checks, restart policies, resource limits, IPv4/IPv6 compatibility and guarded backup/update/rollback for both modes. Docker host and architecture compatibility must be tested. These are provisional sizing estimates, not validated requirements. Attachments and backup retention may require additional storage.
 
 Planned one-click installer: signed prebuilt packages, dependency and compatibility checks, systemd, Nginx/HTTPS, DNS checks, safe firewall configuration, interactive bot token, Owner credentials, Telegram ID and domain. Fresh and encrypted restore modes. No verified install command yet.
 
@@ -153,7 +153,9 @@ Customer data should stay on the operator VPS apart from configured integrations
 
 ## Customization and documentation
 
-Planned editable settings: shop name/logo, Burmese templates, KBZPay account/QR, plans, quotas, validity, device limits, server groups, capacity, cleanup, notifications, permissions, profile photos and themes.
+Planned editable settings: shop name/logo, Burmese templates, KBZPay account/QR, plans, quotas, validity, device limits, server groups, capacity, expired-key review, notifications, permissions, profile photos and themes.
+
+Planned modular feature controls: Owner-managed ON/OFF settings for optional background services, with Lightweight, Standard, Advanced and Custom profiles. Disabled modules should stop unnecessary workers and polling while preserving history and safe operation recovery. Authentication, financial integrity and mandatory safety checks remain enabled. Resource savings and the 1 GB RAM target require benchmarks.
 
 Real screenshots and GIF demos of dashboard, clients, modals, profiles, Mini App, Telegram bot, update and CLI will be added after validation with synthetic data. Installation, configuration, troubleshooting, security policy and changelog documentation will accompany the release.
 
@@ -164,16 +166,29 @@ Real screenshots and GIF demos of dashboard, clients, modals, profiles, Mini App
 | v2.8.11 | Session cookie | Mock only |
 | v3.12.0 | Bearer token | Mock only |
 
-Live integration, Linux recovery, CPU/RAM usage, startup time and API latency remain release gates. No production performance claim is made.
+Development Linux restore tests have passed through E+07. Live integration, final deployment recovery, CPU/RAM usage, startup time and API latency remain release gates. No production performance claim is made.
 
 ## Roadmap and release gates
 
 - [x] A–E: implementation checkpoints completed; production validation outstanding.
 - [x] E: Telegram implementation checkpoint completed.
-- [ ] E+: allocation, cleanup, automation, sync, transfer and recovery.
-- [ ] F: Admin Web and Mini App.
-- [ ] G: backup/restore, signed releases, updater, installer and CLI.
-- [ ] H: Linux restore, race detection, power-loss durability, resource benchmarks, live Telegram/3X-UI, fresh installation, update/rollback, domain change, uninstall/reinstall and final documentation.
+- [x] E+01: configurable server groups.
+- [x] E+02: panel/inbound capacity and durable reservations.
+- [x] E+03: group-aware automatic allocation and safe checkout.
+- [x] E+04: allocation controls, drain/maintenance and capacity alerts.
+- [x] E+05: expired-key detection, reminders and manual review; automatic deletion excluded.
+- [x] E+06: group-specific plans/pricing, immutable financial snapshots and Linux restore verification.
+- [x] E+07: opt-in per-key automatic renewal and financial protection; recurring automatic purchases excluded.
+- [ ] E+08: safe automatic panel synchronization (in progress).
+- [ ] E+09: server transfer.
+- [ ] E+10: server health and emergency stop.
+- [ ] E+11: failed operations and recovery.
+- [ ] Private backend checkpoint after E+11, before Phase F; no development source publication in this repository.
+- [ ] Modular feature management before/alongside Phase F.
+- [ ] F: Admin Web and Mini App, module settings.
+- [ ] G: native and Docker Compose installers, AMD64/ARM64, backup/restore, disaster recovery, signed releases, updater and CLI.
+- [ ] H: independent source/security audit, Linux restore, race detection, power-loss durability, resource benchmarks, live Telegram/3X-UI, fresh installation, update/rollback, domain change, uninstall/reinstall and final documentation.
+- [ ] Proposed I: CI/CD, multi-architecture build verification, dependency/secret/image scanning, signed release engineering and disaster-recovery validation.
 
 No production readiness claim until mandatory tests and Owner approval.
 
