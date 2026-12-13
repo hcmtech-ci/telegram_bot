@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/hcmtech-ci/telegram_bot/main/logo.png" alt="HCM Team Development" width="240"></p>
+<p align="center"><img src="assets/branding/hcm-banner.svg" alt="HCM VPN Management — Manage smarter. Connect better." width="100%"></p>
 
 <div align="center">
 
@@ -8,9 +8,11 @@
 
 Self-hosted Telegram VPN shop and 3X-UI management platform.
 
-![Status](https://img.shields.io/badge/status-development-orange?style=flat-square) ![Go](https://img.shields.io/badge/backend-Go-00ADD8?style=flat-square) ![SQLite](https://img.shields.io/badge/database-SQLite-003B57?style=flat-square) ![Linux](https://img.shields.io/badge/target-Linux-475569?style=flat-square)
+![Development](https://img.shields.io/badge/DEVELOPMENT-ACTIVE-0891b2?style=for-the-badge) ![Go](https://img.shields.io/badge/GO-BACKEND-00ADD8?style=for-the-badge&logo=go&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLITE-DATA-2563eb?style=for-the-badge&logo=sqlite&logoColor=white)
 
-[Website](https://hcmtech-ci.github.io/telegram_bot/) · [မြန်မာဘာသာ](README.mm.md) · [Releases](https://github.com/hcmtech-ci/telegram_bot/releases) · [Support](https://github.com/hcmtech-ci/telegram_bot/issues)
+![Linux](https://img.shields.io/badge/LINUX-TARGET-334155?style=flat-square&logo=linux) ![Docker](https://img.shields.io/badge/DOCKER-PLANNED-2496ED?style=flat-square&logo=docker&logoColor=white) ![Architecture](https://img.shields.io/badge/AMD64%20%2B%20ARM64-TARGET-6366f1?style=flat-square)
+
+[Website](https://hcmtech-ci.github.io/telegram_bot/) · [Features](#platform-capabilities) · [Visual workflows](#visual-workflows) · [Installation](#installation-status) · [မြန်မာဘာသာ](README.mm.md) · [Releases](https://github.com/hcmtech-ci/telegram_bot/releases)
 
 </div>
 
@@ -29,11 +31,39 @@ Production validation: pending · 2026-12-13
 
 > Development preview — 2026-12-13. No production release or verified installation command yet. Implementation is under active development; independent validation is pending.
 
-## Overview
+## 01 · Development dashboard
+
+| E+ checkpoints | Current phase | Data schema | Production |
+| :---: | :---: | :---: | :---: |
+| **7 / 11** | **E+08** | **v20** | **Pending** |
+
+![E+ checkpoints completed](https://img.shields.io/badge/E%2B%20CHECKPOINTS-7%2F11%20%E2%80%A2%2063.6%25-0e7490?style=for-the-badge)
+
+`█████████████░░░░░░░ 63.6%` — checkpoint count only, not total development effort.
+
+Linux restore, focused regression and full Go suite checks were reported passing through E+07. Independent audit and final live validation remain pending.
+
+## 02 · Overview
 
 HCM VPN Management is a self-hosted VPN shop platform combining Telegram customer workflows, wallet-based checkout, per-key automatic renewal and centralized 3X-UI panel management.
 
 Go backend · SQLite · Admin Web · Telegram Bot · Customer Mini App
+
+## Platform capabilities
+
+| 🌐 VPN management | 💳 Financial system | 💬 Telegram |
+|---|---|---|
+| Multiple 3X-UI panels | Integer MMK wallet | Customer bot |
+| Server groups and capacity | KBZPay approval | Admin workflows |
+| Group-aware allocation | Per-key auto renewal | Mini App (planned UI) |
+
+| 🛡️ Security | 📦 Deployment (planned) | ⚡ Performance (planned) |
+|---|---|---|
+| Role-based access and optional 2FA | Native Linux and Docker Compose | Optional module controls |
+| Encrypted backups and recovery | AMD64 and ARM64 targets | Lightweight / Standard / Advanced |
+| Audit and transaction safety | Guarded updates and rollback | Custom profile and resource limits |
+
+Automatic key deletion and recurring automatic purchase of new keys are excluded from scope.
 
 ## Documentation
 
@@ -61,6 +91,19 @@ flowchart TD
  G --> S[(SQLite)]
  G --> X[3X-UI Panels]
  S --> B[Encrypted Backup]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class T input
+ class A decision
+ class M input
+ class G core
+ class S good
+ class X warn
+ class B good
 ```
 
 </details>
@@ -82,10 +125,21 @@ flowchart TD
  F -->|Confirmed success| G[Settle and deliver key]
  F -->|Confirmed failure| H[Release and refund]
  F -->|Uncertain| I[Hold for reconciliation]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A,B input
+ class C decision
+ class E,F core
+ class G good
+ class D,H bad
+ class I warn
 ```
 
 </details>
-
 
 <details>
 <summary><b>Server allocation — E+03 / E+04</b></summary>
@@ -100,10 +154,20 @@ flowchart TD
  F -->|Yes| D
  F -->|No| G[Capacity unavailable]
  D --> H[Provision through 3X-UI]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A,B input
+ class C,F decision
+ class D,H good
+ class E core
+ class G bad
 ```
 
 </details>
-
 
 <details>
 <summary><b>Automatic renewal — E+07</b></summary>
@@ -118,10 +182,20 @@ flowchart TD
  E -->|Yes| G[Renew existing key]
  G -->|Confirmed success| H[Record settlement and notify]
  G -->|Uncertain| I[Hold and reconcile]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A input
+ class B,E decision
+ class D,G core
+ class H good
+ class C,F,I warn
 ```
 
 </details>
-
 
 <details>
 <summary><b>Payment and wallet</b></summary>
@@ -134,10 +208,20 @@ flowchart TD
  C -->|Yes| E[Idempotent wallet credit]
  E --> F[(MMK wallet ledger)]
  F --> G[Customer confirmed checkout or renewal]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A input
+ class B core
+ class C decision
+ class D bad
+ class E,F,G good
 ```
 
 </details>
-
 
 <details>
 <summary><b>Panel synchronization — E+08 in progress</b></summary>
@@ -152,10 +236,20 @@ flowchart TD
  F -->|Yes| G[Record review item]
  F -->|No| H[Publish fresh observation]
  C -->|No| I[Mark stale and retry safely]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A input
+ class B,D,E core
+ class C,F decision
+ class G,I warn
+ class H good
 ```
 
 </details>
-
 
 <details>
 <summary><b>Module controls — planned</b></summary>
@@ -169,10 +263,20 @@ flowchart TD
  D -->|No| F[Stop optional jobs safely]
  A --> G[Mandatory security and financial safety]
  G --> H[Always enabled]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A,B input
+ class C core
+ class D decision
+ class E,G,H good
+ class F warn
 ```
 
 </details>
-
 
 <details>
 <summary><b>Native and Docker deployment — planned</b></summary>
@@ -187,10 +291,21 @@ flowchart TD
  E --> F[(Persistent local data)]
  E --> G[HTTPS and health checks]
  F --> H[Encrypted backup]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A input
+ class B decision
+ class C,D input
+ class E core
+ class F,H good
+ class G warn
 ```
 
 </details>
-
 
 <details>
 <summary><b>Backup and recovery</b></summary>
@@ -204,10 +319,20 @@ flowchart TD
  E --> F{Both databases consistent?}
  F -->|Yes| G[Safe startup]
  F -->|No| H[Block startup and recover]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A,B core
+ class C,D,E input
+ class F decision
+ class G good
+ class H bad
 ```
 
 </details>
-
 
 <details>
 <summary><b>Security and release — planned</b></summary>
@@ -222,10 +347,20 @@ flowchart TD
  F --> G{Health checks pass?}
  G -->|Yes| H[Resume service]
  G -->|No| I[Guarded rollback or recovery]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#ffffff,stroke-width:2px
+ classDef input fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
+ classDef decision fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
+ classDef good fill:#166534,stroke:#86efac,color:#ffffff
+ classDef warn fill:#78350f,stroke:#fcd34d,color:#ffffff
+ classDef bad fill:#7f1d1d,stroke:#fca5a5,color:#ffffff
+ class A,B,C core
+ class D,E,F input
+ class G decision
+ class H good
+ class I warn
 ```
 
 </details>
-
 
 <details>
 <summary><b>Development roadmap</b></summary>
@@ -251,7 +386,24 @@ flowchart TD
 
 ## Installation status
 
-Native Linux and Docker Compose installation are planned. No verified installation command is available yet. Development source remains separate from this public documentation repository.
+| Native Linux | Docker Compose |
+|---|---|
+| Planned systemd service and Bash installer | Planned container image and persistent volumes |
+| Ubuntu / Debian targets | Compatible Docker hosts to be verified |
+| AMD64 / ARM64 targets | AMD64 / ARM64 images targeted |
+| [Native installation guide](docs/installation/README.md) | [Docker installation guide](docs/installation/README.md) |
+
+> Both modes are planned for Phase G. No verified installation command or production release is available yet.
+
+## Product gallery
+
+Real Admin Web, Mini App, Telegram and CLI screenshots and demos will be added after their interfaces are validated using synthetic data. No mockup is presented as a working product.
+
+## Release readiness
+
+[Development roadmap](docs/development/ROADMAP.md) · [Compatibility](docs/compatibility/README.md) · [Security](docs/security/README.md)
+
+Development source remains separate from this public documentation repository. Private backend checkpoint is planned after E+11.
 
 ---
 
