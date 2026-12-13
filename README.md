@@ -384,6 +384,120 @@ flowchart TD
 
 </details>
 
+## Advanced visual reference
+
+Conceptual diagrams only; database names and states below illustrate relationships rather than exact schema or API contracts.
+
+<details>
+<summary><b>Customer checkout sequence</b></summary>
+
+```mermaid
+sequenceDiagram
+ participant C as Customer
+ participant T as Telegram or Mini App
+ participant H as HCM
+ participant D as Wallet and reservations
+ participant P as 3X-UI
+ C->>T: Confirm plan and price
+ T->>H: Submit purchase
+ H->>D: Validate and reserve
+ H->>P: Provision client
+ alt Verified success
+ P-->>H: Verified client
+ H->>D: Settle order
+ H-->>T: Deliver key
+ else Uncertain result
+ H->>D: Preserve reservation for review
+ else Confirmed failure
+ H->>D: Release and refund
+ end
+```
+
+</details>
+
+
+<details>
+<summary><b>Order and renewal lifecycle</b></summary>
+
+```mermaid
+stateDiagram-v2
+ [*] --> Requested
+ Requested --> Validated
+ Requested --> Declined
+ Validated --> Reserved
+ Reserved --> Executing
+ Executing --> Completed: verified success
+ Executing --> Recovery: ambiguous outcome
+ Executing --> Refunded: confirmed failure
+ Recovery --> Completed: verified success
+ Recovery --> Refunded: confirmed safe failure
+ Declined --> [*]
+ Completed --> [*]
+ Refunded --> [*]
+```
+
+</details>
+
+
+<details>
+<summary><b>Conceptual data relationships</b></summary>
+
+```mermaid
+erDiagram
+ CUSTOMER ||--o{ ORDER : places
+ CUSTOMER ||--o{ WALLET_ENTRY : owns
+ CUSTOMER ||--o{ VPN_KEY : owns
+ SERVER_GROUP ||--o{ PANEL : contains
+ PANEL ||--o{ INBOUND : contains
+ INBOUND ||--o{ VPN_KEY : hosts
+ PLAN ||--o{ GROUP_OFFER : defines
+ SERVER_GROUP ||--o{ GROUP_OFFER : offers
+ VPN_KEY ||--o{ RENEWAL : receives
+```
+
+</details>
+
+
+<details>
+<summary><b>Feature map</b></summary>
+
+```mermaid
+flowchart LR
+ H[HCM] --> V[VPN management]
+ H --> F[Wallet and orders]
+ H --> T[Telegram and Mini App]
+ H --> S[Security and recovery]
+ H --> D[Deployment - planned]
+ V --> G[Groups and capacity]
+ F --> R[Opt-in renewal]
+ S --> B[Encrypted backup]
+ D --> N[Native or Docker]
+ classDef core fill:#0e7490,stroke:#67e8f9,color:#fff
+ class H core
+```
+
+</details>
+
+
+<details>
+<summary><b>Milestone timeline</b></summary>
+
+```mermaid
+flowchart LR
+ A[A-E complete] --> B[E+01-E+07 complete] --> C[E+08 current]
+ C --> D[E+09-E+11]
+ D --> E[Private checkpoint]
+ E --> F[UI and modules]
+ F --> G[Installer and Docker]
+ G --> H[Release validation]
+ classDef done fill:#166534,color:#fff,stroke:#86efac
+ classDef current fill:#78350f,color:#fff,stroke:#fcd34d
+ class A,B done
+ class C current
+```
+
+</details>
+
 ## Installation status
 
 | Native Linux | Docker Compose |
