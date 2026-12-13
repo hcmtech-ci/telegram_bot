@@ -1,5 +1,17 @@
 # HCM VPN Management — Installation and CLI
 
+<!-- hcm-navigation:start -->
+<div align="center">
+
+[Overview](../../README.md) · [Features](../../docs/features/README.md) · [Architecture](../../docs/architecture/README.md) · **Installation**
+
+[Security](../../SECURITY.md) · [Backup](../../docs/backup/README.md) · [Compatibility](../../docs/compatibility/README.md) · [Roadmap](../../docs/development/ROADMAP.md)
+
+</div>
+<!-- hcm-navigation:end -->
+
+---
+
 [Back to README](../../README.md)
 
 > Development preview. No verified installation command or production release yet.
