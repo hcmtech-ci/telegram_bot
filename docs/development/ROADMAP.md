@@ -24,7 +24,7 @@
 | D | Panel management, encrypted credentials, inbound/client overview, monitoring and manual issuance; mocked session-cookie and Bearer API integration |
 | E | Implementation checkpoint completed: Telegram workflows and editable message catalog |
 
-Latest local development checkpoint: E+07. Reported Linux verification includes focused regressions (three runs), full Go suite, encrypted historical/current archive restore and recovery, vet, formatting and diff checks. Independent source/security audit, race detection, power-loss durability, performance and live Telegram/3X-UI interoperability remain pending. Development source has not been published here.
+Latest local development checkpoint: E+11, schema v24. The final local acceptance report records passing Linux focused regressions (three runs), full Go suite, encrypted historical/current archive restore and migration, targeted race detection, vet, formatting and diff checks. Independent source/security audit, complete race detection, power-loss durability, production performance and live Telegram/3X-UI interoperability remain pending. Private GitHub backup is pending; no source is published here.
 
 ## Roadmap and release gates
 
@@ -37,10 +37,10 @@ Latest local development checkpoint: E+07. Reported Linux verification includes 
 - [x] E+05: expired-key detection, reminders and manual review; automatic deletion excluded.
 - [x] E+06: group-specific plans/pricing, immutable financial snapshots and Linux restore verification.
 - [x] E+07: opt-in per-key automatic renewal and financial protection; recurring automatic purchases excluded.
-- [ ] E+08: safe automatic panel synchronization (in progress).
-- [ ] E+09: server transfer.
-- [ ] E+10: server health and emergency stop.
-- [ ] E+11: failed operations and recovery.
+- [x] E+08: safe automatic panel synchronization, disabled by default.
+- [x] E+09: read-only transfer preview and manual review; remote transfer execution disabled.
+- [x] E+10: server health and emergency stop.
+- [x] E+11: Operations Center, controlled retry, evidence history, recovery notifications and compensation safety.
 - [ ] Private backend checkpoint after E+11, before Phase F; no development source publication in this repository.
 - [ ] Modular feature management before/alongside Phase F.
 - [ ] F: Admin Web and Mini App, module settings.
