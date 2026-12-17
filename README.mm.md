@@ -17,17 +17,17 @@
 <!-- project-status:start -->
 ### လက်ရှိ Project အခြေအနေ
 
-ပြီးစီးသော Checkpoints: A, B, C, D, E
+ပြီးစီးသော local checkpoints: A–E၊ E+01–E+11 (11/11)
 
-လက်ရှိအဆင့်: E+01 — Server Groups
+နောက်အဆင့်: Private GitHub backup ပြီးမှ Phase F — Admin Web နှင့် Mini App
 
-Checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a` (local)
+နောက်ဆုံး checkpoint: E+11 — Failed Operations & Recovery (schema v24)
 
-Production validation: pending · 2026-12-11
+Production validation: pending
 
 <!-- project-status:end -->
 
-> 2026-12-11 Development Draft ဖြစ်သည်။ လက်ရှိ Development အခြေအနေကို ဖော်ပြထားပြီး သီးခြား Security Audit မလုပ်ရသေးပါ။ Production Release မထုတ်ရသေးပါ။
+> Development Draft ဖြစ်သည်။ လက်ရှိ Development အခြေအနေကို ဖော်ပြထားပြီး သီးခြား Security Audit မလုပ်ရသေးပါ။ Production Release မထုတ်ရသေးပါ။
 
 ## လက်ရှိတိုးတက်မှု
 
@@ -39,7 +39,7 @@ Production validation: pending · 2026-12-11
 | D | Panel Management၊ Encrypted Credentials၊ Inbound/Client Overview၊ Monitoring၊ Manual Key Issuance နှင့် Mock API Tests |
 | E | Telegram Bot နှင့် Message Catalog Implementation Checkpoint ပြီးစီး |
 
-Phase E Local Checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a`။ Focused Go Tests၊ vet၊ format နှင့် diff checks အောင်မြင်သည်။ Windows Restore Tests ကြောင့် Full Go Tests မအောင်မြင်သေးပါ။ Python Tests မလုပ်ရသေးပါ။ Production Validation ကျန်ရှိသည်။
+E+11 အထိ Linux focused tests သုံးကြိမ်၊ encrypted archive restore/migration၊ full Go suite၊ targeted race၊ vet၊ format နှင့် diff checks PASS ဖြစ်ကြောင်း local acceptance report တွင် ဖော်ပြထားသည်။ Independent audit၊ complete race detection၊ power-loss၊ performance နှင့် live integration ကျန်ရှိသည်။
 
 ## နည်းပညာနှင့် Architecture
 
@@ -57,16 +57,16 @@ flowchart TD
  D --> B
 ```
 
-## နောက်ထပ်ထည့်မည့် Features
+## လုပ်ဆောင်ချက်များနှင့် UI အစီအစဉ်
 
 <details>
 <summary>အသေးစိတ်ကြည့်ရန်</summary>
 
 - Trading Style Graphs၊ Modal Popup၊ Side Drawer၊ Profile Photo၊ Light/Dark/System Theme နှင့် Mini App။
 - Singapore/United States Server Groups၊ Fill First၊ Panel 85 Clients၊ Inbound 8 Clients Default၊ Drain Mode နှင့် Capacity Warning။ Pending Reservation နှင့် Expired Retained Keys များပါ ထည့်တွက်မည်။ အခြားနိုင်ငံသို့ အလိုအလျောက် မပြောင်းရ။
-- Auto Purchase၊ Opt-in Auto Renewal၊ Group Pricing၊ Discount၊ VIP၊ Global Search၊ Bulk Actions၊ CSV Export၊ Notes/Tags၊ Revenue Report။
-- Auto Sync၊ Server Transfer၊ Health Monitoring၊ Emergency Stop၊ Failed Operations Recovery နှင့် Notification Center။
-- Shop-managed Date-expired Key ကို Default 10 ရက် ထိန်းထားပြီး အတည်ပြုဖျက်သိမ်းမှ Capacity ပြန်လွတ်မည်။ Wallet/History မဖျက်ရ။ Renewal မပြီးသေးသော Key မဖျက်ရ။ GB ကုန်ခြင်းတစ်ခုတည်းကြောင့် မဖျက်ရ။
+- Customer-initiated Purchase၊ Opt-in Per-key Auto Renewal၊ Group Pricing၊ Discount၊ VIP၊ Global Search၊ Bulk Actions၊ CSV Export၊ Notes/Tags၊ Revenue Report။
+- Auto Sync၊ Read-only Transfer Preview / Manual Review (remote transfer ပိတ်ထားသည်)၊ Health Monitoring၊ Emergency Stop၊ Failed Operations Recovery နှင့် Notification Center။
+- Expired-key detection၊ 10 ရက် default retention tracking၊ reminder နှင့် manual review ပါဝင်သည်။ Automatic key deletion နှင့် recurring automatic purchase ကို scope မှ ဖယ်ထားသည်။ မသေချာသော remote evidence ကြောင့် capacity မလွှတ်ရ။
 
 </details>
 
@@ -98,7 +98,7 @@ flowchart TD
 | RAM | 1 GB | 2 GB |
 | SSD | 10 GB | 20 GB |
 
-Ubuntu/Debian နှင့် AMD64/ARM64 ကို ရည်ရွယ်ထားသည်။ အထက်ပါ Specs များသည် အကြိုခန့်မှန်းချက်သာဖြစ်ပြီး Phase H စမ်းသပ်မှုအပြီး အတည်ပြုမည်။ Backup နှင့် Attachment များအတွက် Storage ပိုလိုနိုင်သည်။ Signed Package၊ Fresh/Restore Install၊ DNS/HTTPS၊ systemd၊ Nginx နှင့် Interactive Setup ထည့်မည်။ Install Command အစစ် မထုတ်ရသေးပါ။
+Native Linux (Ubuntu/Debian) နှင့် optional Docker Compose နှစ်မျိုးလုံးကို AMD64/ARM64 အတွက် ရည်ရွယ်ထားသည်။ အထက်ပါ Specs များသည် အကြိုခန့်မှန်းချက်သာဖြစ်ပြီး Phase H စမ်းသပ်မှုအပြီး အတည်ပြုမည်။ Backup နှင့် Attachment များအတွက် Storage ပိုလိုနိုင်သည်။ Signed Package၊ Fresh/Restore Install၊ DNS/HTTPS၊ systemd၊ Nginx နှင့် Interactive Setup ထည့်မည်။ Install Command အစစ် မထုတ်ရသေးပါ။
 
 | Planned Command | အသုံးပြုပုံ |
 |---|---|
@@ -117,7 +117,7 @@ Uninstall တွင် Data သိမ်းထားခြင်းကို Def
 <details>
 <summary>အသေးစိတ်ကြည့်ရန်</summary>
 
-Public Repository တွင် Installer၊ Documentation နှင့် Signed Compiled Packages သာ ဖြန့်ဝေရန် ရည်ရွယ်သည်။ Source Code ကို Private ထားရန် စီစဉ်ထားပြီး လက်ရှိ Visibility ကို အတည်မပြုထားပါ။ Stable/Beta၊ Version History၊ Changelog၊ SHA-256၊ Digital Signature၊ Owner-approved Web/CLI Update၊ Backup နှင့် Rollback ထည့်မည်။ Token၊ Password၊ VPN Key၊ Encryption Key နှင့် Customer Data များကို Public မတင်ရ။ License ကို Owner အတည်ပြုရန်ကျန်သည်။
+Public Repository တွင် Installer၊ Documentation နှင့် Signed Compiled Packages သာ ဖြန့်ဝေရန် ရည်ရွယ်သည်။ Source Code ကို Private repository တွင်သာ သိမ်းရန် စီစဉ်ထားသည်။ E+11 local checkpoint ရှိပြီး GitHub backup မပြီးသေးပါ။ Stable/Beta၊ Version History၊ Changelog၊ SHA-256၊ Digital Signature၊ Owner-approved Web/CLI Update၊ Backup နှင့် Rollback ထည့်မည်။ Token၊ Password၊ VPN Key၊ Encryption Key နှင့် Customer Data များကို Public မတင်ရ။ License ကို Owner အတည်ပြုရန်ကျန်သည်။
 
 </details>
 
@@ -132,16 +132,19 @@ Shop Name/Logo၊ Burmese Templates၊ KBZPay Account/QR၊ Plans၊ GB၊ Days�
 | v2.8.11 | Session cookie | Mock only |
 | v3.12.0 | Bearer token | Mock only |
 
-Live integration၊ Linux restore၊ RAM/CPU၊ startup time နှင့် API latency စမ်းသပ်ရန်ကျန်သည်။ Customer data ကို operator VPS တွင် ထိန်းသိမ်းရန် ရည်ရွယ်ပြီး Telegram နှင့် panel integrations များသို့ လိုအပ်သည့် data ပေးပို့ရမည်။
+Live integration၊ production filesystem validation၊ RAM/CPU၊ startup time နှင့် API latency စမ်းသပ်ရန်ကျန်သည်။ Customer data ကို operator VPS တွင် ထိန်းသိမ်းရန် ရည်ရွယ်ပြီး Telegram နှင့် panel integrations များသို့ လိုအပ်သည့် data ပေးပို့ရမည်။
 
 ## Roadmap
 
 - [x] Phase A–D — Implementation Checkpoints ပြီးထားသည်။
 - [x] Phase E — Telegram Implementation Checkpoint ပြီးစီး။
-- [ ] Phase E+ — Auto Allocation၊ Cleanup၊ Automation၊ Sync၊ Transfer။
+- [x] Phase E+01–E+11 — Allocation၊ Retention Review၊ Renewal၊ Synchronization၊ Transfer Preview၊ Health/Emergency Stop နှင့် Recovery local checkpoints ပြီးစီး။
+- [ ] Private GitHub backend backup။
 - [ ] Phase F — Admin Web နှင့် Mini App။
-- [ ] Phase G — Backup/Restore၊ Signed Update၊ Installer၊ CLI။
+- [ ] Phase G — Native/Docker Compose၊ AMD64/ARM64၊ Backup/Restore၊ Signed Update၊ Installer၊ CLI။
 - [ ] Phase H — Linux Restore၊ Race Detection၊ Power-loss Durability၊ Performance၊ Live Telegram/3X-UI၊ Fresh Install၊ Update/Rollback၊ Domain Change၊ Uninstall/Reinstall နှင့် Final Documentation။
+
+- [ ] Proposed Phase I — CI/CD၊ signed release engineering နှင့် final release။
 
 Mandatory Tests အောင်မြင်ပြီး Owner အတည်ပြုမှ Production Release ထုတ်မည်။
 
