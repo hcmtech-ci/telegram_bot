@@ -3,14 +3,14 @@
 <!-- project-status:start -->
 ### Current project status
 
-Completed checkpoints: A, B, C, D, E
+Completed local checkpoints: A–E, E+01–E+11
 
-Current step: E+01 — Server Groups
+Current step: Private backend backup pending; Phase F (Admin Web & Mini App) not started.
 
-Checkpoint: `e18c54016d4caaa8a55f16cc6722b5945fd7754a` (local)
+Latest completed checkpoint: E+11 — Failed Operations & Recovery (local; schema v24)
 
-Production validation: pending · 2026-12-11
+Production validation: pending
 
 <!-- project-status:end -->
 
-A–H implementation details and release gates: [English README](README.md) · [မြန်မာ README](README.mm.md).
+[Detailed development roadmap](docs/development/ROADMAP.md) · [English README](README.md) · [မြန်မာ README](README.mm.md).
