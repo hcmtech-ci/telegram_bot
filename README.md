@@ -31,29 +31,29 @@ Self-hosted Telegram VPN shop and 3X-UI management platform.
 <!-- project-status:start -->
 ### Current project status
 
-Completed checkpoints: A–E, E+01–E+07
+Completed local checkpoints: A–E, E+01–E+11
 
-Current step: E+08 — Safe Automatic Panel Synchronization (in progress)
+Current step: Private backend backup pending; Phase F (Admin Web & Mini App) not started.
 
-Latest completed checkpoint: E+07 — Automatic Renewal & Customer Financial Protection (local; schema v20)
+Latest completed checkpoint: E+11 — Failed Operations & Recovery (local; schema v24)
 
-Production validation: pending · 2026-12-13
+Production validation: pending
 
 <!-- project-status:end -->
 
-> Development preview — 2026-12-13. No production release or verified installation command yet. Implementation is under active development; independent validation is pending.
+> Development preview — no production release or verified installation command yet. Implementation is under active development; independent validation is pending.
 
 ## 01 · Development dashboard
 
 | E+ checkpoints | Current phase | Data schema | Production |
 | :---: | :---: | :---: | :---: |
-| **7 / 11** | **E+08** | **v20** | **Pending** |
+| **11 / 11** | **E+ complete** | **v24** | **Pending** |
 
-![E+ checkpoints completed](https://img.shields.io/badge/E%2B%20CHECKPOINTS-7%2F11%20%E2%80%A2%2063.6%25-0e7490?style=for-the-badge)
+![E+ checkpoints completed](https://img.shields.io/badge/E%2B%20CHECKPOINTS-11%2F11%20%E2%80%A2%20100%25-0e7490?style=for-the-badge)
 
-`█████████████░░░░░░░ 63.6%` — checkpoint count only, not total development effort.
+`████████████████████ 100%` — checkpoint count only, not total development effort.
 
-Linux restore, focused regression and full Go suite checks were reported passing through E+07. Independent audit and final live validation remain pending.
+The E+11 local acceptance report records passing focused Linux regressions (three runs), encrypted restore/migration, full Go suite, targeted race detection, vet, formatting and Git diff checks. Independent audit, complete race detection, durability/performance benchmarks and live integration remain pending.
 
 ## 02 · Overview
 
@@ -75,7 +75,9 @@ Go backend · SQLite · Admin Web · Telegram Bot · Customer Mini App
 | Encrypted backups and recovery | AMD64 and ARM64 targets | Lightweight / Standard / Advanced |
 | Audit and transaction safety | Guarded updates and rollback | Custom profile and resource limits |
 
-Automatic key deletion and recurring automatic purchase of new keys are excluded from scope.
+Automatic key deletion and recurring automatic purchase of new keys are excluded from scope. Remote transfer execution is disabled; read-only preview and manual review are available in the local backend.
+
+E+08–E+11 add safe panel synchronization, health monitoring, Emergency Stop, and an Operations Center with controlled retry, review history and recovery notifications. Ambiguous remote outcomes remain protected from duplicate provisioning.
 
 ## Documentation
 
@@ -236,7 +238,7 @@ flowchart TD
 </details>
 
 <details>
-<summary><b>Panel synchronization — E+08 in progress</b></summary>
+<summary><b>Panel synchronization — E+08</b></summary>
 
 ```mermaid
 flowchart TD
@@ -379,8 +381,8 @@ flowchart TD
 
 ```mermaid
 flowchart TD
- A[A-E and E+01-E+07 complete] --> B[E+08 Sync - in progress]
- B --> C[E+09 Transfer]
+ A[A-E and E+01-E+07 complete] --> B[E+08 Sync - complete]
+ B --> C[E+09 Transfer preview]
  C --> D[E+10 Health]
  D --> E[E+11 Recovery]
  E --> F[Private backend checkpoint]
@@ -390,8 +392,8 @@ flowchart TD
  I --> J[Proposed Phase I release engineering]
  classDef done fill:#166534,color:#fff,stroke:#4ade80
  classDef current fill:#854d0e,color:#fff,stroke:#facc15
- class A done
- class B current
+ class A,B,C,D,E done
+ class F current
 ```
 
 </details>
@@ -496,16 +498,16 @@ flowchart LR
 
 ```mermaid
 flowchart LR
- A[A-E complete] --> B[E+01-E+07 complete] --> C[E+08 current]
- C --> D[E+09-E+11]
+ A[A-E complete] --> B[E+01-E+07 complete] --> C[E+08 complete]
+ C --> D[E+09-E+11 complete]
  D --> E[Private checkpoint]
  E --> F[UI and modules]
  F --> G[Installer and Docker]
  G --> H[Release validation]
  classDef done fill:#166534,color:#fff,stroke:#86efac
  classDef current fill:#78350f,color:#fff,stroke:#fcd34d
- class A,B done
- class C current
+ class A,B,C,D done
+ class E current
 ```
 
 </details>
@@ -529,7 +531,7 @@ Real Admin Web, Mini App, Telegram and CLI screenshots and demos will be added a
 
 [Development roadmap](docs/development/ROADMAP.md) · [Compatibility](docs/compatibility/README.md) · [Security](docs/security/README.md)
 
-Development source remains separate from this public documentation repository. Private backend checkpoint is planned after E+11.
+Development source remains separate from this public documentation repository. E+11 is checkpointed locally; private GitHub backup is pending. Remote transfer execution remains disabled; only read-only preview and manual review are implemented.
 
 ---
 
