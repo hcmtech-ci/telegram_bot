@@ -19,8 +19,8 @@
 | Resource | Minimum target | Recommended target |
 |---|---:|---:|
 | CPU | 1 vCPU | 2 vCPU |
-| RAM | 1 GB | 2 GB |
-| SSD | 10 GB | 20 GB |
+| RAM | 1 GB | 4 GB |
+| SSD | 10 GB | 100 GB |
 
 Native Linux installation (Ubuntu/Debian target) and Docker Compose installation are planned, with AMD64/ARM64 support, persistent storage, health checks, restart policies, resource limits, IPv4/IPv6 compatibility and guarded backup/update/rollback for both modes. Docker host and architecture compatibility must be tested. These are provisional sizing estimates, not validated requirements. Attachments and backup retention may require additional storage.
 

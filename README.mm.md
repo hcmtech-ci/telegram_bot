@@ -17,13 +17,13 @@
 <!-- project-status:start -->
 ### လက်ရှိ Project အခြေအနေ
 
-ပြီးစီးသော local checkpoints: A–E၊ E+01–E+11 (11/11)
+ပြီးစီးသော Checkpoints: A, B, C, D, E, E+
 
-နောက်အဆင့်: Private GitHub backup ပြီးမှ Phase F — Admin Web နှင့် Mini App
+လက်ရှိအဆင့်: F09 — Global UI Consistency & Final Polish
 
-နောက်ဆုံး checkpoint: E+11 — Failed Operations & Recovery (schema v24)
+နောက်ဆုံး local checkpoint: `F08` · schema v27
 
-Production validation: pending
+Production validation: pending · 2026-12-18
 
 <!-- project-status:end -->
 
@@ -39,7 +39,7 @@ Production validation: pending
 | D | Panel Management၊ Encrypted Credentials၊ Inbound/Client Overview၊ Monitoring၊ Manual Key Issuance နှင့် Mock API Tests |
 | E | Telegram Bot နှင့် Message Catalog Implementation Checkpoint ပြီးစီး |
 
-E+11 အထိ Linux focused tests သုံးကြိမ်၊ encrypted archive restore/migration၊ full Go suite၊ targeted race၊ vet၊ format နှင့် diff checks PASS ဖြစ်ကြောင်း local acceptance report တွင် ဖော်ပြထားသည်။ Independent audit၊ complete race detection၊ power-loss၊ performance နှင့် live integration ကျန်ရှိသည်။
+F01–F08 local checkpoints ပြီးစီးပြီး schema v27 ဖြစ်သည်။ Owner တင်ပြထားသော F08 acceptance report အရ Full Go suite၊ vet၊ JavaScript၊ responsive Light/Dark browser checks၊ customer isolation၊ financial safeguards နှင့် renewal consent/revocation စစ်ဆေးမှုများ PASS ဖြစ်သည်။ Phase F checkpoint 10 ခုအနက် 8 ခု ပြီးစီးသည် (80%၊ စီမံကိန်းတစ်ခုလုံး၏ ရာခိုင်နှုန်းမဟုတ်ပါ)။ F09 UI အပြီးသတ်ပြင်ဆင်မှု လုပ်ဆောင်ဆဲ၊ F10 PWA/Branding ကျန်ရှိသည်။ Independent security/accessibility review၊ Linux durability၊ race detection၊ performance၊ live integration၊ legal/compliance နှင့် disaster recovery ကျန်ရှိသည်။
 
 ## နည်းပညာနှင့် Architecture
 
@@ -49,7 +49,7 @@ Go Backend/Bot၊ SQLite WAL၊ 3X-UI API အသုံးပြုသည်။ T
 flowchart TD
  T[Telegram Bot] --> G[Go Backend]
  A[Admin Web] --> G
- M[Mini App - planned] --> G
+ M[Mini App (local implementation)] --> G
  G --> S[(Shop DB)]
  G --> D[(Admin DB)]
  G --> X[3X-UI API]
@@ -95,8 +95,8 @@ flowchart TD
 | Resource | Minimum target | Recommended target |
 |---|---:|---:|
 | CPU | 1 vCPU | 2 vCPU |
-| RAM | 1 GB | 2 GB |
-| SSD | 10 GB | 20 GB |
+| RAM | 1 GB | 4 GB |
+| SSD | 10 GB | 100 GB |
 
 Native Linux (Ubuntu/Debian) နှင့် optional Docker Compose နှစ်မျိုးလုံးကို AMD64/ARM64 အတွက် ရည်ရွယ်ထားသည်။ အထက်ပါ Specs များသည် အကြိုခန့်မှန်းချက်သာဖြစ်ပြီး Phase H စမ်းသပ်မှုအပြီး အတည်ပြုမည်။ Backup နှင့် Attachment များအတွက် Storage ပိုလိုနိုင်သည်။ Signed Package၊ Fresh/Restore Install၊ DNS/HTTPS၊ systemd၊ Nginx နှင့် Interactive Setup ထည့်မည်။ Install Command အစစ် မထုတ်ရသေးပါ။
 
@@ -117,7 +117,7 @@ Uninstall တွင် Data သိမ်းထားခြင်းကို Def
 <details>
 <summary>အသေးစိတ်ကြည့်ရန်</summary>
 
-Public Repository တွင် Installer၊ Documentation နှင့် Signed Compiled Packages သာ ဖြန့်ဝေရန် ရည်ရွယ်သည်။ Source Code ကို Private repository တွင်သာ သိမ်းရန် စီစဉ်ထားသည်။ E+11 local checkpoint ရှိပြီး GitHub backup မပြီးသေးပါ။ Stable/Beta၊ Version History၊ Changelog၊ SHA-256၊ Digital Signature၊ Owner-approved Web/CLI Update၊ Backup နှင့် Rollback ထည့်မည်။ Token၊ Password၊ VPN Key၊ Encryption Key နှင့် Customer Data များကို Public မတင်ရ။ License ကို Owner အတည်ပြုရန်ကျန်သည်။
+Public Repository တွင် Installer၊ Documentation နှင့် Signed Compiled Packages သာ ဖြန့်ဝေရန် ရည်ရွယ်သည်။ Source Code ကို Private repository တွင်သာ သိမ်းရန် စီစဉ်ထားသည်။ F08 သည် နောက်ဆုံး Owner လက်ခံထားသော local checkpoint ဖြစ်ပြီး Production Release မထုတ်ရသေးပါ။ Stable/Beta၊ Version History၊ Changelog၊ SHA-256၊ Digital Signature၊ Owner-approved Web/CLI Update၊ Backup နှင့် Rollback ထည့်မည်။ Token၊ Password၊ VPN Key၊ Encryption Key နှင့် Customer Data များကို Public မတင်ရ။ License ကို Owner အတည်ပြုရန်ကျန်သည်။
 
 </details>
 
@@ -139,8 +139,9 @@ Live integration၊ production filesystem validation၊ RAM/CPU၊ startup time 
 - [x] Phase A–D — Implementation Checkpoints ပြီးထားသည်။
 - [x] Phase E — Telegram Implementation Checkpoint ပြီးစီး။
 - [x] Phase E+01–E+11 — Allocation၊ Retention Review၊ Renewal၊ Synchronization၊ Transfer Preview၊ Health/Emergency Stop နှင့် Recovery local checkpoints ပြီးစီး။
-- [ ] Private GitHub backend backup။
-- [ ] Phase F — Admin Web နှင့် Mini App။
+- [x] F01–F08 — Admin Web နှင့် Customer Mini App local checkpoints။
+- [ ] F09 — Global UI Consistency & Final Polish (လုပ်ဆောင်ဆဲ)။
+- [ ] F10 — PWA၊ Logo နှင့် Branding။
 - [ ] Phase G — Native/Docker Compose၊ AMD64/ARM64၊ Backup/Restore၊ Signed Update၊ Installer၊ CLI။
 - [ ] Phase H — Linux Restore၊ Race Detection၊ Power-loss Durability၊ Performance၊ Live Telegram/3X-UI၊ Fresh Install၊ Update/Rollback၊ Domain Change၊ Uninstall/Reinstall နှင့် Final Documentation။
 

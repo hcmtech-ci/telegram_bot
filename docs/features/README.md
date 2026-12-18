@@ -16,7 +16,7 @@
 
 ## Local backend capabilities and planned release features
 
-E+01–E+11 local backend checkpoints are complete. Final UI, deployment and production validation are pending.
+E+01–E+11 and F01–F08 local checkpoints are complete according to the Owner's acceptance reports. F09 final UI consistency is in progress; F10 PWA/branding, deployment and production validation remain pending.
 
 - Trading-style dashboard, live graphs, modal forms, drawers, responsive Mini App, profile photos and light/dark/system themes.
 - Customer profiles, global search, bulk actions, tags, CSV export, revenue reporting and notification center.

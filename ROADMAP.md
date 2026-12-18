@@ -3,13 +3,13 @@
 <!-- project-status:start -->
 ### Current project status
 
-Completed local checkpoints: A–E, E+01–E+11
+Completed checkpoints: A, B, C, D, E, E+
 
-Current step: Private backend backup pending; Phase F (Admin Web & Mini App) not started.
+Current step: F09 — Global UI Consistency & Final Polish
 
-Latest completed checkpoint: E+11 — Failed Operations & Recovery (local; schema v24)
+Latest local checkpoint: `F08` · schema v27
 
-Production validation: pending
+Production validation: pending · 2026-12-18
 
 <!-- project-status:end -->
 

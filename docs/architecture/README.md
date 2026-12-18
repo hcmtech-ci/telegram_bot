@@ -18,7 +18,7 @@
 flowchart TD
  T[Telegram Bot] --> G[Go Backend]
  A[Admin Web] --> G
- M[Customer Mini App - planned] --> G
+ M[Customer Mini App (local implementation)] --> G
  G --> S[(Shop SQLite DB)]
  G --> D[(Admin SQLite DB)]
  G --> X[3X-UI API]

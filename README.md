@@ -31,13 +31,13 @@ Self-hosted Telegram VPN shop and 3X-UI management platform.
 <!-- project-status:start -->
 ### Current project status
 
-Completed local checkpoints: A–E, E+01–E+11
+Completed checkpoints: A, B, C, D, E, E+
 
-Current step: Private backend backup pending; Phase F (Admin Web & Mini App) not started.
+Current step: F09 — Global UI Consistency & Final Polish
 
-Latest completed checkpoint: E+11 — Failed Operations & Recovery (local; schema v24)
+Latest local checkpoint: `F08` · schema v27
 
-Production validation: pending
+Production validation: pending · 2026-12-18
 
 <!-- project-status:end -->
 
@@ -45,15 +45,15 @@ Production validation: pending
 
 ## 01 · Development dashboard
 
-| E+ checkpoints | Current phase | Data schema | Production |
-| :---: | :---: | :---: | :---: |
-| **11 / 11** | **E+ complete** | **v24** | **Pending** |
+| E+ checkpoints | Phase F checkpoints | Current step | Data schema | Production |
+| :---: | :---: | :---: | :---: | :---: |
+| **11 / 11** | **8 / 10** | **F09 in progress** | **v27** | **Pending** |
 
-![E+ checkpoints completed](https://img.shields.io/badge/E%2B%20CHECKPOINTS-11%2F11%20%E2%80%A2%20100%25-0e7490?style=for-the-badge)
+![Phase F checkpoints completed](https://img.shields.io/badge/PHASE%20F-8%2F10%20%E2%80%A2%2080%25-0e7490?style=for-the-badge)
 
-`████████████████████ 100%` — checkpoint count only, not total development effort.
+`████████████████░░░░ 80%` — Phase F checkpoint count only, not total development effort.
 
-The E+11 local acceptance report records passing focused Linux regressions (three runs), encrypted restore/migration, full Go suite, targeted race detection, vet, formatting and Git diff checks. Independent audit, complete race detection, durability/performance benchmarks and live integration remain pending.
+The Owner-reported F08 local acceptance records a passing full Go suite, vet, formatting, JavaScript and Git checks, responsive Light/Dark browser checks, customer isolation, financial safeguards and renewal consent/revocation. F01–F08 are checkpointed locally; F09 UI refinement is underway, not accepted. F10 PWA and branding remain planned. Independent security/accessibility review, Linux durability, complete race detection, resource/performance tests, live integrations, legal/compliance and disaster recovery remain release gates.
 
 ## 02 · Overview
 
@@ -67,7 +67,7 @@ Go backend · SQLite · Admin Web · Telegram Bot · Customer Mini App
 |---|---|---|
 | Multiple 3X-UI panels | Integer MMK wallet | Customer bot |
 | Server groups and capacity | KBZPay approval | Admin workflows |
-| Group-aware allocation | Per-key auto renewal | Mini App (planned UI) |
+| Group-aware allocation | Per-key auto renewal | Mini App (local implementation) |
 
 | 🛡️ Security | 📦 Deployment (planned) | ⚡ Performance (planned) |
 |---|---|---|
@@ -101,7 +101,7 @@ E+08–E+11 add safe panel synchronization, health monitoring, Emergency Stop, a
 flowchart TD
  T[Telegram Bot] --> G[Go Backend]
  A[Admin Web] --> G
- M[Mini App - planned] --> G
+ M[Mini App (local implementation)] --> G
  G --> S[(SQLite)]
  G --> X[3X-UI Panels]
  S --> B[Encrypted Backup]
@@ -500,14 +500,14 @@ flowchart LR
 flowchart LR
  A[A-E complete] --> B[E+01-E+07 complete] --> C[E+08 complete]
  C --> D[E+09-E+11 complete]
- D --> E[Private checkpoint]
- E --> F[UI and modules]
+ D --> E[F01-F08 local checkpoints]
+ E --> F[F09 UI polish / F10 planned]
  F --> G[Installer and Docker]
  G --> H[Release validation]
  classDef done fill:#166534,color:#fff,stroke:#86efac
  classDef current fill:#78350f,color:#fff,stroke:#fcd34d
- class A,B,C,D done
- class E current
+ class A,B,C,D,E done
+ class F current
 ```
 
 </details>
@@ -531,7 +531,7 @@ Real Admin Web, Mini App, Telegram and CLI screenshots and demos will be added a
 
 [Development roadmap](docs/development/ROADMAP.md) · [Compatibility](docs/compatibility/README.md) · [Security](docs/security/README.md)
 
-Development source remains separate from this public documentation repository. E+11 is checkpointed locally; private GitHub backup is pending. Remote transfer execution remains disabled; only read-only preview and manual review are implemented.
+Development source remains separate from this public documentation repository. F08 is the latest Owner-accepted local checkpoint; F09 is in progress. No production release has been authorized. Remote transfer execution remains disabled; only read-only preview and manual review are implemented.
 
 ---
 

@@ -7,7 +7,7 @@ s = json.loads(Path("project-status.json").read_text())
 phases = ["A","B","C","D","E","E+","F","G","H"]
 assert s["completed"] == phases[:len(s["completed"])]
 assert s["current"] in phases or s["current"] == "Complete"
-assert re.fullmatch(r"[0-9a-f]{40}", s["checkpoint"])
+assert re.fullmatch(r"(?:[0-9a-f]{40}|[A-Z](?:\+)?[0-9]{2})", s["checkpoint"])
 assert s["productionValidation"] in ["pending","passed"]
 start = "<!-- project-status:start -->"
 end = "<!-- project-status:end -->"
@@ -23,7 +23,7 @@ for name in ["README.md","README.mm.md","ROADMAP.md"]:
         "",
         ("လက်ရှိအဆင့်: " if my else "Current step: ") + s["step"] + " — " + s["title"],
         "",
-        "Checkpoint: `" + s["checkpoint"] + "` (local)",
+        ("နောက်ဆုံး local checkpoint: " if my else "Latest local checkpoint: ") + "`" + s["checkpoint"] + "`" + (f" · schema v{s['schema']}" if "schema" in s else ""),
         "",
         "Production validation: " + s["productionValidation"] + " · " + s["updated"],
         "",

@@ -24,7 +24,7 @@
 | D | Panel management, encrypted credentials, inbound/client overview, monitoring and manual issuance; mocked session-cookie and Bearer API integration |
 | E | Implementation checkpoint completed: Telegram workflows and editable message catalog |
 
-Latest local development checkpoint: E+11, schema v24. The final local acceptance report records passing Linux focused regressions (three runs), full Go suite, encrypted historical/current archive restore and migration, targeted race detection, vet, formatting and diff checks. Independent source/security audit, complete race detection, power-loss durability, production performance and live Telegram/3X-UI interoperability remain pending. Private GitHub backup is pending; no source is published here.
+Latest Owner-reported local checkpoint: F08, schema v27. F01–F08 have been accepted locally (8 of 10 Phase F checkpoints). F09 global UI refinement is in progress; F10 PWA and branding are planned. The F08 report records a passing full Go suite, vet, formatting, JS/Git checks, responsive browser checks across three appearance presets, authentication/isolation and renewal/financial safeguards. Independent security/accessibility review, complete race detection, Linux durability, resource/performance benchmarks, live Telegram/3X-UI interoperability, legal/compliance and disaster recovery remain pending. No private source is published here.
 
 ## Roadmap and release gates
 
@@ -41,11 +41,16 @@ Latest local development checkpoint: E+11, schema v24. The final local acceptanc
 - [x] E+09: read-only transfer preview and manual review; remote transfer execution disabled.
 - [x] E+10: server health and emergency stop.
 - [x] E+11: Operations Center, controlled retry, evidence history, recovery notifications and compensation safety.
-- [ ] Private backend checkpoint after E+11, before Phase F; no development source publication in this repository.
-- [ ] Modular feature management before/alongside Phase F.
-- [ ] F: Admin Web and Mini App, module settings.
+- [x] F01–F08: local Admin Web and Customer Mini App checkpoints (schema v27).
+  - F05: compact customer-first financial record cards.
+  - F06: persistent admin notification read state, reservation lifecycle history, operational audit/evidence.
+  - F07: account/profile/security/settings, protected bot credential configuration, encrypted restore compatibility.
+  - F08: customer Mini App, three appearance presets, integrated wallet, key cards, renewal consent controls.
+- [ ] F09: global UI consistency, compact desktop/mobile layouts and accessibility refinement (in progress; Owner acceptance pending).
+- [ ] F10: PWA, logo and branding.
+- [ ] Modular feature management: verify scope and available integrations before claiming completion.
 - [ ] G: native and Docker Compose installers, AMD64/ARM64, backup/restore, disaster recovery, signed releases, updater and CLI.
-- [ ] H: independent source/security audit, Linux restore, race detection, power-loss durability, resource benchmarks, live Telegram/3X-UI, fresh installation, update/rollback, domain change, uninstall/reinstall and final documentation.
+- [ ] H: independent source/security and accessibility audits, Linux restore, race detection, power-loss durability, resource benchmarks (1 vCPU/1 GB minimum target and 2 vCPU/4 GB recommended target, not validated), live Telegram/3X-UI, fresh installation, update/rollback, domain change, uninstall/reinstall, legal/compliance and final documentation.
 - [ ] Proposed I: CI/CD, multi-architecture build verification, dependency/secret/image scanning, signed release engineering and disaster-recovery validation.
 
 No production readiness claim until mandatory tests and Owner approval.
